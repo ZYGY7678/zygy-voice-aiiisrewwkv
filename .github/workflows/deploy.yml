@@ -1,0 +1,18 @@
+name: deploy
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: render
+        env:
+          RK: ${{ secrets.RENDER_KEY }}
+          GK: ${{ secrets.GEMINI_KEY }}
+          GM: ${{ secrets.GEMINI_MODEL }}
+          YT: ${{ secrets.YEMOT_TOKEN }}
+          GP: ${{ secrets.GEMINI_PROMPT }}
+          SP: ${{ secrets.STT_PROMPT }}
+        run: bash deploy.sh
